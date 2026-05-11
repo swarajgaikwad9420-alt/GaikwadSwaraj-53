@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise Academy - School Website</title>
+    
+    <!-- Internal CSS Styling -->
+    <style>
+        /* ==================== GENERAL STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* ==================== HEADER & NAVIGATION ==================== */
+        header {
+            background-color: #003d82; /* Deep blue */
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .school-name {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Menu */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Hover effect on navigation links */
+        nav a:hover {
+            color: #ffc107; /* Gold color on hover */
+            text-decoration: underline;
+        }
+
+        /* Mobile menu toggle button (hamburger menu) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ==================== MAIN CONTAINER ==================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background-color: white;
+            margin-bottom: 30px;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            scroll-margin-top: 100px;
+        }
+
+        /* ==================== HOME SECTION ==================== */
+        #home {
+            background: linear-gradient(135deg, #003d82 0%, #0056b3 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .banner-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease;
+        }
+
+        .banner-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            animation: slideUp 0.8s ease;
+        }
+
+        .welcome-btn {
+            background-color: #ffc107;
+            color: #003d82;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slideUp 1s ease;
+        }
+
+        .welcome-btn:hover {
+            background-color: #ffb300;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation for banner text */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        #about h2,
+        #courses h2,
+        #contact h2 {
+            color: #003d82;
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #ffc107;
+            padding-bottom: 10px;
+        }
+
+        #about p {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        /* ==================== COURSES SECTION ==================== */
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .course-card {
+            background-color: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Hover effect on course cards */
+        .course-card:hover {
+            background-color: #e3f2fd;
+            border-color: #003d82;
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 61, 130, 0.2);
+        }
+
+        .course-card h3 {
+            color: #003d82;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .course-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .form-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #003d82;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: 'Arial', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #003d82;
+            background-color: #f0f8ff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Submit button */
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #003d82;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 61, 130, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: #d32f2f;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-input {
+            border-color: #d32f2f !important;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background-color: #003d82;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* ==================== RESPONSIVE DESIGN (Mobile) ==================== */
+        @media (max-width: 768px) {
+            /* Header adjustments */
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px 0;
+            }
+
+            /* Banner text adjustments */
+            .banner-text h1 {
+                font-size: 32px;
+            }
+
+            .banner-text p {
+                font-size: 16px;
+            }
+
+            /* Section adjustments */
+            section {
+                padding: 20px;
+            }
+
+            #home {
+                padding: 50px 20px;
+            }
+
+            #about h2,
+            #courses h2,
+            #contact h2 {
+                font-size: 28px;
+            }
+
+            /* Courses grid adjustment */
+            .courses-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== TABLET RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 15px;
+            }
+
+            .courses-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="header-container">
+            <div class="school-name">🎓 Sunrise Academy</div>
+            <!-- Navigation Menu -->
+            <nav id="navMenu">
+                <ul>
+                    <li><a onclick="scrollToSection('home')">Home</a></li>
+                    <li><a onclick="scrollToSection('about')">About</a></li>
+                    <li><a onclick="scrollToSection('courses')">Courses</a></li>
+                    <li><a onclick="scrollToSection('contact')">Contact</a></li>
+                </ul>
+            </nav>
+            <!-- Mobile hamburger menu button -->
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+        <!-- HOME SECTION -->
+        <section id="home">
+            <div class="banner-text">
+                <h1>Welcome to Sunrise Academy</h1>
+                <p>Empowering students with quality education and modern learning experiences</p>
+                <!-- Button to show welcome message -->
+                <button class="welcome-btn" onclick="showWelcomeMessage()">
+                    🎉 Click to Get Started
+                </button>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2>About Sunrise Academy</h2>
+            <p>
+                Sunrise Academy is a leading educational institution dedicated to providing high-quality education 
+                and fostering the intellectual and personal development of students. With experienced faculty members 
+                and state-of-the-art facilities, we create an environment where students can excel academically and 
+                develop essential life skills.
+            </p>
+            <p>
+                Our mission is to nurture young minds, inspire creativity, and prepare students for success in their 
+                future careers. We believe in a holistic approach to education that combines academic excellence with 
+                character development, extracurricular activities, and community engagement.
+            </p>
+            <p>
+                Founded in 2010, Sunrise Academy has been serving the community with pride and commitment. We pride 
+                ourselves on our diverse curriculum, dedicated teachers, and supportive learning environment.
+            </p>
+        </section>
+
+        <!-- COURSES SECTION -->
+        <section id="courses">
+            <h2>Our Courses</h2>
+            <div class="courses-container">
+                <!-- Course Card 1 -->
+                <div class="course-card">
+                    <h3>📚 Mathematics</h3>
+                    <p>
+                        Master fundamental and advanced mathematical concepts. From algebra and geometry to 
+                        calculus and statistics, develop problem-solving skills.
+                    </p>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-card">
+                    <h3>🔬 Science</h3>
+                    <p>
+                        Explore physics, chemistry, and biology. Conduct experiments, learn about the natural world, 
+                        and develop scientific thinking through hands-on activities.
+                    </p>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-card">
+                    <h3>📖 English</h3>
+                    <p>
+                        Improve communication and language skills. Study literature, develop writing abilities, and 
+                        enhance vocabulary through engaging lessons and discussions.
+                    </p>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="course-card">
+                    <h3>🌍 Social Studies</h3>
+                    <p>
+                        Understand history, geography, and cultures. Learn about societies, historical events, and 
+                        develop global awareness and critical thinking skills.
+                    </p>
+                </div>
+
+                <!-- Course Card 5 -->
+                <div class="course-card">
+                    <h3>💻 Computer Science</h3>
+                    <p>
+                        Learn programming, web development, and digital literacy. Build projects and prepare for 
+                        the digital age with modern technology skills.
+                    </p>
+                </div>
+
+                <!-- Course Card 6 -->
+                <div class="course-card">
+                    <h3>🎨 Arts & Sports</h3>
+                    <p>
+                        Express creativity through art, music, and sports. Develop physical fitness, teamwork, and 
+                        artistic skills in a supportive environment.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <div class="form-container">
+                <!-- Contact Form -->
+                <form id="contactForm" onsubmit="submitForm(event)">
+                    <!-- Name Input -->
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <div class="error-message" id="nameError">Please enter your name</div>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                        <div class="error-message" id="emailError">Please enter a valid email address</div>
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            placeholder="Write your message here..."
+                            required
+                        ></textarea>
+                        <div class="error-message" id="messageError">Please enter a message</div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <p>&copy; 2026 Sunrise Academy. All rights reserved. | Dedicated to Excellence in Education</p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==================== MOBILE MENU TOGGLE ====================
+        // Get the hamburger menu button and navigation menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        // Toggle the menu when hamburger button is clicked
+        menuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when a navigation link is clicked
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ==================== SMOOTH SCROLLING ====================
+        // Function to smoothly scroll to a specific section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ==================== WELCOME MESSAGE ====================
+        // Function to show a welcome message when button is clicked
+        function showWelcomeMessage() {
+            alert('🎉 Welcome to Sunrise Academy!\n\nWe are excited to have you here. Explore our courses and get in touch with us!');
+        }
+
+        // ==================== FORM VALIDATION ====================
+        // Function to validate email format using regex
+        function isValidEmail(email) {
+            // Simple email validation pattern
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        // Function to validate and submit the contact form
+        function submitForm(event) {
+            // Prevent default form submission behavior
+            event.preventDefault();
+
+            // Get form input values
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            // Get error message elements
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
+
+            // Reset all error states
+            nameError.style.display = 'none';
+            emailError.style.display = 'none';
+            messageError.style.display = 'none';
+            nameInput.classList.remove('error-input');
+            emailInput.classList.remove('error-input');
+            messageInput.classList.remove('error-input');
+
+            // Flag to track if form is valid
+            let isFormValid = true;
+
+            // Validate name field
+            if (nameInput.value.trim() === '') {
+                nameError.style.display = 'block';
+                nameInput.classList.add('error-input');
+                isFormValid = false;
+            }
+
+            // Validate email field
+            if (emailInput.value.trim() === '') {
+                emailError.style.display = 'block';
+                emailError.textContent = 'Please enter your email address';
+                emailInput.classList.add('error-input');
+                isFormValid = false;
+            } else if (!isValidEmail(emailInput.value.trim())) {
+                // Check if email format is valid
+                emailError.style.display = 'block';
+                emailError.textContent = 'Please enter a valid email address';
+                emailInput.classList.add('error-input');
+                isFormValid = false;
+            }
+
+            // Validate message field
+            if (messageInput.value.trim() === '') {
+                messageError.style.display = 'block';
+                messageInput.classList.add('error-input');
+                isFormValid = false;
+            }
+
+            // If form is valid, show success message and reset form
+            if (isFormValid) {
+                alert(
+                    '✅ Thank you for your message!\n\n' +
+                    'Name: ' + nameInput.value + '\n' +
+                    'Email: ' + emailInput.value + '\n\n' +
+                    'We will get back to you soon!'
+                );
+
+                // Reset the form fields
+                document.getElementById('contactForm').reset();
+            }
+        }
+
+        // ==================== FORM INPUT CLEARING ====================
+        // Clear error styling when user starts typing
+        document.getElementById('name').addEventListener('input', function() {
+            this.classList.remove('error-input');
+            document.getElementById('nameError').style.display = 'none';
+        });
+
+        document.getElementById('email').addEventListener('input', function() {
+            this.classList.remove('error-input');
+            document.getElementById('emailError').style.display = 'none';
+        });
+
+        document.getElementById('message').addEventListener('input', function() {
+            this.classList.remove('error-input');
+            document.getElementById('messageError').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
